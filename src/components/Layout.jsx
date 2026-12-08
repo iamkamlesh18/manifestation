@@ -1,16 +1,34 @@
 import {
   AudioLines,
-  Bell,
-  ChevronDown,
+  BookOpen,
+  Brain,
+  CalendarDays,
+  ChartNoAxesCombined,
   CircleHelp,
   Compass,
-  Heart,
   Menu,
-  Sparkles,
+  NotebookPen,
+  Settings,
+  ShieldCheck,
   Sprout,
   Target,
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import { useAppData } from "../context/AppData.jsx";
+
+const primaryLinks = [
+  { to: "/", label: "Today", icon: CalendarDays, end: true },
+  { to: "/goals", label: "Goals", icon: Target },
+  { to: "/library", label: "Affirmation library", icon: BookOpen },
+  { to: "/evidence", label: "Evidence", icon: NotebookPen },
+];
+
+const extraLinks = [
+  { to: "/rituals", label: "Rituals", icon: AudioLines },
+  { to: "/block-helper", label: "Block helper", icon: Brain },
+  { to: "/insights", label: "Insights", icon: ChartNoAxesCombined },
+  { to: "/settings", label: "Settings", icon: Settings },
+];
 
 export function Header({ onMenu }) {
   return (
@@ -23,46 +41,43 @@ export function Header({ onMenu }) {
         manifest<span className="wordmark-period">.</span>
       </Link>
       <div className="topbar-right">
-        <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18} /><i /></button>
-        <span className="topbar-divider" />
-        <button className="profile-button" aria-label="Profile menu">
-          <span className="avatar">A</span><span className="profile-name">Alex Morgan</span><ChevronDown size={15} />
-        </button>
+        <span className="privacy-chip"><ShieldCheck size={15} /> PRIVATE TO THIS BROWSER</span>
       </div>
     </header>
   );
 }
 
-export function Sidebar({ open, onClose }) {
-  const nav = [
-    { to: "/", label: "Overview", icon: Compass, end: true },
-    { to: "/intentions", label: "My intentions", icon: Target },
-    { to: "/practice", label: "Daily practice", icon: AudioLines },
-  ];
+function NavigationLinks({ links, onClose }) {
+  return links.map(({ to, label, icon: Icon, end }) => (
+    <NavLink key={to} to={to} end={end} onClick={onClose} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
+      <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
+    </NavLink>
+  ));
+}
 
+export function Sidebar({ open, onClose }) {
   return (
     <>
       {open && <button className="sidebar-backdrop" aria-label="Close navigation" onClick={onClose} />}
       <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
-        <div className="sidebar-label">YOUR SPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          {nav.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} onClick={onClose} className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}>
-              <Icon size={18} strokeWidth={1.8} /><span>{label}</span>
-              {label === "My intentions" && <span className="nav-count">3</span>}
-            </NavLink>
-          ))}
+        <div className="sidebar-label">YOUR PRACTICE</div>
+        <nav className="side-nav" aria-label="Primary navigation">
+          <NavigationLinks links={primaryLinks} onClose={onClose} />
+        </nav>
+        <div className="sidebar-divider" />
+        <div className="sidebar-label">EXPLORE</div>
+        <nav className="side-nav" aria-label="More navigation">
+          <NavigationLinks links={extraLinks} onClose={onClose} />
         </nav>
         <div className="sidebar-divider" />
         <div className="side-note">
-          <div className="side-note-icon"><Sparkles size={16} /></div>
-          <p className="side-note-title">A little reminder</p>
-          <p className="side-note-copy">You don’t need the whole plan. Just choose the next kind step.</p>
-          <span className="side-note-author">A NOTE TO YOURSELF</span>
+          <div className="side-note-icon"><Compass size={16} /></div>
+          <p className="side-note-title">A grounded reminder</p>
+          <p className="side-note-copy">Reflection can help you choose a next step. It can’t promise an outcome.</p>
         </div>
         <div className="sidebar-bottom">
           <a className="help-link" href="mailto:hello@manifest.app"><CircleHelp size={17} />Need a moment?</a>
-          <div className="sidebar-version">YOUR SPACE TO GROW <span>v1.0</span></div>
+          <div className="sidebar-version">YOUR DATA STAYS HERE <span>LOCAL</span></div>
         </div>
       </aside>
     </>
@@ -88,25 +103,20 @@ export function Metric({ icon: Icon, label, value, note, trend, accent }) {
   );
 }
 
-export function IntentionRow({ title, category, progress, color, index }) {
-  return (
-    <article className="intention-row">
-      <span className="intention-index">{String(index).padStart(2, "0")}</span>
-      <div className="intention-copy"><span className="intention-category">{category}</span><h3>{title}</h3></div>
-      <div className="intention-progress" aria-label={`${progress}% in motion`}>
-        <div className="progress-label"><span>IN MOTION</span><strong>{progress}%</strong></div>
-        <div className="progress-track"><div className={`progress-fill fill-${color}`} style={{ width: `${progress}%` }} /></div>
-      </div>
-      <span className="intention-arrow" aria-hidden="true">↗</span>
-    </article>
-  );
+export function NoticeBanner() {
+  const { storageError, actions } = useAppData();
+  return storageError ? (
+    <div className="storage-notice" role="alert">
+      {storageError}<button type="button" onClick={actions.dismissStorageError} aria-label="Dismiss storage warning">Dismiss</button>
+    </div>
+  ) : null;
 }
 
 export function Footer() {
   return (
     <footer className="footer">
-      <span>manifest<span className="wordmark-period">.</span> <span className="footer-note">A little closer to the life you imagine.</span></span>
-      <a href="mailto:hello@manifest.app">MADE WITH INTENTION <Heart size={12} /></a>
+      <span>manifest<span className="wordmark-period">.</span> <span className="footer-note">Notice what matters. Choose a next step.</span></span>
+      <span className="footer-disclaimer">Reflection supports action; it does not guarantee outcomes.</span>
     </footer>
   );
 }
