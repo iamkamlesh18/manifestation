@@ -25,7 +25,7 @@ const primaryLinks = [
 
 const extraLinks = [
   { to: "/rituals", label: "Rituals", icon: AudioLines },
-  { to: "/block-helper", label: "Block helper", icon: Brain },
+  { to: "/block-helper", label: "Thought practice", icon: Brain },
   { to: "/insights", label: "Insights", icon: ChartNoAxesCombined },
   { to: "/settings", label: "Settings", icon: Settings },
 ];
@@ -73,7 +73,7 @@ export function Sidebar({ open, onClose }) {
         <div className="side-note">
           <div className="side-note-icon"><Compass size={16} /></div>
           <p className="side-note-title">A grounded reminder</p>
-          <p className="side-note-copy">Reflection can help you choose a next step. It can’t promise an outcome.</p>
+          <p className="side-note-copy">Reflection can guide your next step. Your choices shape the part of the journey that is yours.</p>
         </div>
         <div className="sidebar-bottom">
           <a className="help-link" href="mailto:hello@manifest.app"><CircleHelp size={17} />Need a moment?</a>
@@ -116,7 +116,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <span>manifest<span className="wordmark-period">.</span> <span className="footer-note">Notice what matters. Choose a next step.</span></span>
-      <span className="footer-disclaimer">Reflection supports action; it does not guarantee outcomes.</span>
+      <span className="footer-disclaimer">Intention, imagination, and action meet a world of possibilities.</span>
     </footer>
   );
 }

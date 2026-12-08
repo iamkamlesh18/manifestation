@@ -24,7 +24,7 @@ function readSavedData() {
     };
   } catch (error) {
     console.error("Could not read locally saved Manifest data.", error);
-    return { data: emptyAppData, error: "Previously saved browser data could not be read. The app is starting with an empty space." };
+    return { data: emptyAppData, error: "Saved browser data needs attention. Manifest started with an empty space; review your browser storage before continuing." };
   }
 }
 
@@ -40,7 +40,7 @@ export function AppDataProvider({ children }) {
       setStorageError("");
     } catch (error) {
       console.error("Could not save Manifest data in this browser.", error);
-      setStorageError("This browser could not save your changes. Export anything you want to keep.");
+      setStorageError("Your browser storage needs attention before changes can be saved. Export a backup of anything you want to keep.");
     }
   }, [data]);
 

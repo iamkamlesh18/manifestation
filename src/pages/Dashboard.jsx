@@ -5,14 +5,14 @@ import { useAppData } from "../context/AppData.jsx";
 import { levels, themes, tones } from "../data/content.js";
 import { Metric, PageHeading } from "../components/Layout.jsx";
 
-const moods = ["Low", "In the middle", "Steady", "Good"];
+const moods = ["Tender", "Reflective", "Steady", "Bright"];
 const visualizationStages = [
   "Picture one meaningful moment that reflects your intention.",
   "Notice the details: colors, sounds, people, and the pace of the scene.",
   "Welcome a felt quality—ease, courage, warmth, or focus.",
 ];
 const toneOpeners = {
-  calm: "No rush. If it feels useful, try this thought:",
+  calm: "Take a gentle breath and explore this thought:",
   gentle: "Take what fits and leave the rest:",
   encouraging: "You can begin from where you are:",
   direct: "Keep it simple. Consider this:",
@@ -86,14 +86,14 @@ export default function Dashboard() {
       <PageHeading
         eyebrow={new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric" }).format(new Date()).toUpperCase()}
         title={<>Start where<br /><em>you are.</em></>}
-        subtitle="A small reflection can help you choose a practical next step. No perfect mood or outcome required."
+        subtitle="Begin with a thought that feels true, picture what matters, and choose a next step that fits your day."
         action={<span className="heading-stamp"><ShieldCheck size={16} /> PRIVATE BY DEFAULT</span>}
       />
 
       <section className="metrics-grid" aria-label="Your activity, from saved sessions">
         <Metric icon={Clock3} label="Reflections saved" value={data.sessions.length} note="Only on this device" trend={`${recentSessions} this week`} accent="lime" />
-        <Metric icon={Check} label="Actions followed through" value={completedActions} note="Attempts count, too" trend="No streaks" accent="green" />
-        <Metric icon={ArrowRight} label="Goals in progress" value={activeGoals} note="Your pace, your way" trend="No deadlines needed" accent="coral" />
+        <Metric icon={Check} label="Actions followed through" value={completedActions} note="Each effort adds evidence" trend="Your own rhythm" accent="green" />
+        <Metric icon={ArrowRight} label="Goals in progress" value={activeGoals} note="Your pace, your way" trend="Flexible timing" accent="coral" />
       </section>
 
       <section className="today-layout">
@@ -125,7 +125,7 @@ export default function Dashboard() {
             </label>
             <label className="field-label">LINK TO A GOAL <span className="field-hint">Optional</span>
               <select name="goalId" defaultValue="">
-                <option value="">No goal for this session</option>
+                <option value="">Choose a goal (optional)</option>
                 {data.goals.filter((goal) => goal.status === "active").map((goal) => <option key={goal.id} value={goal.id}>{goal.title}</option>)}
               </select>
             </label>
@@ -191,10 +191,10 @@ export default function Dashboard() {
           </section>
 
           <fieldset className="mood-field">
-            <legend>OPTIONAL CHECK-IN <span>You can save without a mood.</span></legend>
+            <legend>MOOD CHECK-IN <span>Optional; your session is complete either way.</span></legend>
             <div className="mood-options">
               {moods.map((option) => <button key={option} type="button" className={`mood-option ${mood === option ? "selected" : ""}`} onClick={() => setMood(mood === option ? "" : option)} aria-pressed={mood === option}>{option}</button>)}
-              {mood && <button type="button" className="mood-skip" onClick={() => setMood("")}>Skip</button>}
+              {mood && <button type="button" className="mood-skip" onClick={() => setMood("")}>Clear selection</button>}
             </div>
           </fieldset>
 
@@ -208,14 +208,14 @@ export default function Dashboard() {
         <aside className="session-aside">
           <div className="panel aside-panel">
             <div className="eyebrow">KEEP IT HUMAN</div>
-            <h2>Progress isn’t a perfect streak.</h2>
-            <p>Come back when you can. A missed day doesn’t erase what you’ve learned or the effort you’ve made.</p>
+            <h2>Every return adds to your practice.</h2>
+            <p>Each effort carries something forward. Let your rhythm grow at a pace that fits your life.</p>
             <div className="aside-divider" />
             <strong>Evidence to notice</strong>
             <p>{theme.evidence}</p>
           </div>
           {theme.note && <div className="health-note"><strong>A gentle note</strong><p>{theme.note}</p></div>}
-          <div className="privacy-card"><ShieldCheck size={17} /><div><strong>Your reflections stay here.</strong><p>No account or cloud sync. You can export or clear this browser’s data in Settings.</p><Link to="/settings">Privacy & data settings <ArrowRight size={13} /></Link></div></div>
+          <div className="privacy-card"><ShieldCheck size={17} /><div><strong>Your reflections stay here.</strong><p>Your practice lives in this browser. Export or clear your saved data in Settings.</p><Link to="/settings">Privacy & data settings <ArrowRight size={13} /></Link></div></div>
         </aside>
       </section>
     </>

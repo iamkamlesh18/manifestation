@@ -503,7 +503,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .reframe-card { margin-top: 17px; padding: 15px; background: #edf2e8; border-left: 2px solid #a7bd6b; }
 .reframe-card p { margin: 8px 0 5px; color: var(--green-dark); font: 500 16px/1.5 var(--heading); }
 .reframe-card > span { color: #7c897f; font-size: 10px; }
-.insight-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 25px; }
+.insight-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 25px; }
 .insight-metric { min-height: 110px; }
 .insight-metric .metric-value { margin-top: 9px; }
 .insight-chart { margin-top: 16px; padding: 21px; }

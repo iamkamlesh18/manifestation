@@ -8,10 +8,10 @@ export default function EvidencePage() {
   const { data, actions } = useAppData();
   return (
     <>
-      <PageHeading eyebrow="EVIDENCE, NOT PERFECTION" title={<>Notice what<br /><em>you’re learning.</em></>} subtitle="A small attempt, an observation, or a lesson can count. Outcomes aren’t the only evidence." action={<span className="heading-stamp"><NotebookPen size={15} /> YOUR NOTES</span>} />
+      <PageHeading eyebrow="EVIDENCE OF YOUR JOURNEY" title={<>Notice what<br /><em>you’re learning.</em></>} subtitle="An attempt, an observation, a moment of gratitude, or a lesson can all be meaningful evidence." action={<span className="heading-stamp"><NotebookPen size={15} /> YOUR NOTES</span>} />
       <section className="evidence-feed">
         <div className="section-title-row"><div><div className="eyebrow">YOUR SAVED SESSIONS</div><h2>One moment at a time.</h2></div><span className="list-count">{data.sessions.length} SAVED</span></div>
-        {data.sessions.length === 0 && <EmptyState title="Your evidence starts when you do." copy="Save a reflection on Today. You can return here later to record what happened, without needing a perfect result." />}
+        {data.sessions.length === 0 && <EmptyState title="Your first note can begin here." copy="Save a reflection on Today. Return here to record an action, a moment of gratitude, or something you learned." />}
         {data.sessions.map((session) => <EvidenceEntry key={session.id} session={session} goal={data.goals.find((goal) => goal.id === session.goalId)} updateSession={actions.updateSession} />)}
       </section>
     </>
@@ -47,7 +47,7 @@ function EvidenceEntry({ session, goal, updateSession }) {
             {session.actionCompleted ? <><Check size={15} /> Done</> : <><ArrowUpRight size={15} /> Mark tried</>}
           </button>
         </div>
-      ) : <p className="action-skipped">No action chosen this session. That’s okay.</p>}
+      ) : <p className="action-skipped">This reflection focused on the moment itself.</p>}
       <form className="evidence-note-form" onSubmit={saveEvidence}>
         <label className="field-label">WHAT DID YOU NOTICE OR LEARN? <span className="field-hint">Optional</span>
           <textarea maxLength={1000} rows={2} value={evidence} onChange={(event) => { setEvidence(event.target.value); setSaved(false); }} placeholder="An attempt, observation, question, or small win…" />

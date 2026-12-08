@@ -30,7 +30,7 @@ export default function RitualsPage() {
           </article>
         ))}
       </section>
-      <div className="ritual-reassurance"><strong>Missed a day?</strong> There is nothing to catch up on. Start again whenever you want.</div>
+      <div className="ritual-reassurance"><strong>Welcome every return.</strong> Each new moment offers a fresh place to begin.</div>
     </>
   );
 }

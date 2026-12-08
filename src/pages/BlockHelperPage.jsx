@@ -38,19 +38,19 @@ export default function BlockHelperPage() {
 
   return (
     <>
-      <PageHeading eyebrow="BLOCK HELPER" title={<>Make room for<br /><em>another thought.</em></>} subtitle="You don’t have to force positivity. Name what’s here, then consider a response that feels more workable." action={<span className="heading-stamp"><Brain size={16} /> NO JUDGMENT</span>} />
+      <PageHeading eyebrow="THOUGHT PRACTICE" title={<>Meet a thought<br /><em>with curiosity.</em></>} subtitle="Notice what matters, welcome a wider perspective, and choose a next move that feels supportive." action={<span className="heading-stamp"><Brain size={16} /> CURIOUS & KIND</span>} />
       <form className="panel block-helper-form" onSubmit={saveBlock}>
         <label className="field-label">WHAT AREA IS THIS ABOUT?
           <select value={themeId} onChange={(event) => setThemeId(event.target.value)}>{themes.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select>
         </label>
-        <label className="field-label">THE THOUGHT THAT’S GETTING IN THE WAY
-          <textarea rows={3} maxLength={800} value={thought} onChange={(event) => setThought(event.target.value)} placeholder={theme.block} />
+        <label className="field-label">A THOUGHT YOU’D LIKE TO EXPLORE
+          <textarea rows={3} maxLength={800} value={thought} onChange={(event) => setThought(event.target.value)} placeholder={theme.thoughtStarter} />
         </label>
-        <label className="field-label">WHAT BROUGHT IT UP? <span className="field-hint">Optional</span>
+        <label className="field-label">WHAT MOMENT OR VALUE IS CONNECTED? <span className="field-hint">Optional</span>
           <textarea rows={2} maxLength={600} value={trigger} onChange={(event) => setTrigger(event.target.value)} placeholder="A situation, conversation, or something else…" />
         </label>
-        <div className="reframe-card"><div className="eyebrow">A POSSIBLE REFRAME</div><p>{theme.reframe}</p><span>You can edit this or leave it aside if it doesn’t fit.</span></div>
-        <label className="field-label">ONE NEXT MOVE, IF ANY
+        <div className="reframe-card"><div className="eyebrow">A THOUGHT TO CARRY FORWARD</div><p>{theme.reframe}</p><span>Shape these words to match your own experience.</span></div>
+        <label className="field-label">ONE SUPPORTIVE NEXT MOVE
           <textarea rows={2} maxLength={400} value={nextMove} onChange={(event) => setNextMove(event.target.value)} placeholder={theme.action} />
         </label>
         <div className="session-submit"><button className="button button-dark" type="submit">Save this note <ArrowRight size={15} /></button><span>Private to this browser.</span></div>

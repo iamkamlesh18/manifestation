@@ -35,9 +35,9 @@ export default function InsightsPage() {
 
   return (
     <>
-      <PageHeading eyebrow="INSIGHTS, WITHOUT JUDGMENT" title={<>Notice your<br /><em>own patterns.</em></>} subtitle="These summaries use only sessions saved in this browser. There is no score to reach and no mood trend you need to improve." action={<span className="heading-stamp"><ChartNoAxesCombined size={16} /> YOUR DATA ONLY</span>} />
+      <PageHeading eyebrow="INSIGHTS FOR YOUR JOURNEY" title={<>Notice your<br /><em>own patterns.</em></>} subtitle="These summaries reflect the sessions you save in this browser. Explore your activity, gratitude, and action at your own pace." action={<span className="heading-stamp"><ChartNoAxesCombined size={16} /> YOUR DATA ONLY</span>} />
       {data.sessions.length === 0 ? (
-        <EmptyState title="Nothing to measure yet." copy="Save a reflection when you’re ready. Your insights will be based on your own activity, not example data." />
+        <EmptyState title="Your story starts with a reflection." copy="Save a session when it feels right. Your insights will grow from the moments you choose to record." />
       ) : (
         <>
           <section className="metrics-grid insight-metrics">
@@ -62,7 +62,7 @@ export default function InsightsPage() {
           </section>
         </>
       )}
-      <div className="insight-disclaimer"><CircleHelp size={17} /><p><strong>Mood is information, not a goal.</strong> Check-ins are optional. A different mood is not a failure, and you never need to feel better to use this space.</p></div>
+      <div className="insight-disclaimer"><CircleHelp size={17} /><p><strong>Every mood offers information.</strong> Check-ins are optional, and each feeling belongs in your story. This space welcomes you as you are.</p></div>
       {data.sessions.length > 0 && <p className="insight-footnote"><ArrowDownRight size={14} /> Action counts reflect only the actions you marked as tried.</p>}
     </>
   );

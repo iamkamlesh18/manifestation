@@ -61,7 +61,7 @@ export default function LibraryPage() {
           );
         })}
       </div>
-      {affirmations.length === 0 && <p className="empty-inline">No affirmations match those filters. Try another combination.</p>}
+      {affirmations.length === 0 && <p className="empty-inline">Your filters are ready for a new combination. Adjust a choice to explore more affirmations.</p>}
       <p className="library-edit-note">You can edit an affirmation in your <Link to="/">Today session</Link>. Stretch level and tone are separate choices.</p>
     </>
   );

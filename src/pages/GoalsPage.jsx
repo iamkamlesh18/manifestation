@@ -22,7 +22,7 @@ export default function GoalsPage() {
 
   return (
     <>
-      <PageHeading eyebrow="GOAL HUB" title={<>Make it<br /><em>more concrete.</em></>} subtitle="A goal can have a reason, a next step, and no deadline at all. Start with what feels useful." action={<span className="heading-stamp"><Circle size={15} /> YOUR PACE</span>} />
+      <PageHeading eyebrow="GOAL HUB" title={<>Give your vision<br /><em>a first step.</em></>} subtitle="Connect a meaningful goal with its reason, a practical next move, and a timing that feels right." action={<span className="heading-stamp"><Circle size={15} /> YOUR PACE</span>} />
       <section className="goal-layout">
         <form className="panel data-form" onSubmit={submitGoal}>
           <div className="eyebrow">CREATE A GOAL</div><h2>What matters to you?</h2>
@@ -43,7 +43,7 @@ export default function GoalsPage() {
               <input type="date" value={goal.targetDate} onChange={(event) => setGoal({ ...goal, targetDate: event.target.value })} />
             </label>
           </div>
-          {goal.theme === "money" && <label className="field-label">OPTIONAL MONEY TARGET <span className="field-hint">In {data.settings.currency}; no conversion</span>
+          {goal.theme === "money" && <label className="field-label">OPTIONAL MONEY TARGET <span className="field-hint">Saved in {data.settings.currency}</span>
             <input type="number" min="0" step="any" inputMode="decimal" value={goal.targetAmount} onChange={(event) => setGoal({ ...goal, targetAmount: event.target.value })} placeholder="Add an amount only if useful" />
           </label>}
           <button className="button button-dark" type="submit"><Plus size={16} /> Save goal</button>
@@ -51,7 +51,7 @@ export default function GoalsPage() {
 
         <section className="goal-list">
           <div className="section-title-row"><div><div className="eyebrow">YOUR GOALS</div><h2>In progress <span className="inline-count">{activeGoals.length}</span></h2></div></div>
-          {activeGoals.length === 0 && <EmptyState title="Nothing to catch up on." copy="Create one goal when it feels useful. You can also start a reflection without a goal." />}
+          {activeGoals.length === 0 && <EmptyState title="Create a goal that feels meaningful." copy="Begin with one intention, or let a daily reflection guide your next step." />}
           {activeGoals.map((item) => <GoalCard key={item.id} goal={item} currency={data.settings.currency} onComplete={() => actions.updateGoal(item.id, { status: "complete" })} onDelete={() => actions.removeGoal(item.id)} />)}
           {completedGoals.length > 0 && <div className="completed-goals"><div className="eyebrow">COMPLETED</div>{completedGoals.map((item) => <GoalCard key={item.id} goal={item} currency={data.settings.currency} onComplete={() => actions.updateGoal(item.id, { status: "active" })} onDelete={() => actions.removeGoal(item.id)} completed />)}</div>}
         </section>
