@@ -39,7 +39,7 @@ export function NoticeBanner() {
 
 export function PageHeading({ eyebrow, title, subtitle, action }) {
   return (
-    <div className="page-heading journey-page-heading">
+    <div className="page-heading journey-page-heading" id="top">
       <div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div>
       {action}
     </div>
@@ -49,8 +49,8 @@ export function PageHeading({ eyebrow, title, subtitle, action }) {
 export function Footer() {
   return (
     <footer className="footer">
-      <span>manifest<span className="wordmark-period">.</span> <span className="footer-note">Set an intention. Feel it. Live it.</span></span>
-      <span className="footer-disclaimer">Your inner practice, held with care.</span>
+      <span>manifest<span className="wordmark-period">.</span> <span className="footer-note">Words · Vision · Vibration · Gratitude</span></span>
+      <span className="footer-disclaimer">A practice of intentional becoming.</span>
     </footer>
   );
 }

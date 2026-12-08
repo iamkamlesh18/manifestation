@@ -1,36 +1,37 @@
 # Manifest
 
-Manifest is a three-page manifestation practice: **Sound → Affirm → Align**.
-Choose an intention and a browser-generated soundscape, move through calm,
-spiritual affirmations, visualization, gratitude, and a four-phrase
-Ho'oponopono-inspired reflection, then shape an optional action for daily life.
+Manifest is a complete, three-page manifestation practice: **Arrive → Become
+→ Align**. Every affirmation, visualization, gratitude passage, and next step is
+ready to experience. The journey uses selections and guided content, with no
+journaling or write-in prompts.
 
-The experience is designed around the user's own beliefs and wording. Sound,
-visualization, and frequency language are presented as personal practices that
-support focus, intention, and reflection; outcomes unfold through individual
-circumstances and action. Health content supports reflection alongside guidance
-from a qualified care professional.
+## The guided sequence
 
-## The journey
+1. **Arrive** — choose soulful tones, an ocean soundscape, or a jungle dawn;
+   then select abundance, vitality, love, purpose, confidence, or inner peace.
+2. **Become** — begin with gratitude, settle into calm, affirm Paramshiva and
+   the chosen intention, see a first-person present-tense visualization, and
+   feel the selected inner frequency.
+3. **Align** — give thanks to the universe and God, read the four supplied
+   Ho'oponopono phrases, and carry a complete intention-specific action into
+   daily life.
 
-1. **Sound** — choose soulful tones, an ocean-like soundscape, or a forest
-   ambience with synthesized birdlike calls; then choose money, health, love,
-   purpose, confidence, or peace as an intention.
-2. **Affirm** — move through calm, spiritual identity, and intention statements,
-   followed by a guided visualization, gratitude, and the four phrases:
-   “I'm sorry. Please forgive me. Thank you. I love you.”
-3. **Align** — optionally write a practical next step, record what you noticed,
-   and save a mood check-in. Review saved practices, mark actions complete, or
-   export and clear your local data.
+For abundance, the affirmation is: “I am thankful to the universe and God that
+I am earning lakhs of rupees every month.” The visualizations use first-person
+present-tense language, helping the practice move from words to a scene, a
+feeling, gratitude, and an aligned action.
 
-The soundscapes are synthesized in the browser with the Web Audio API. Audio
-starts after the user presses the play or begin button. The four phrases are
-offered as a personal reflection inspired by the user's wording.
+The soundscapes are synthesized in the browser with the Web Audio API. The
+frequency visual is an animated representation of the feeling named in the
+practice. Health content supports reflection alongside guidance from a
+qualified care professional.
 
 ## Design and research notes
 
-The practice pairs desired outcomes with concrete action and leaves room for
-statements to feel personal and believable. This approach is informed by:
+The visual system pairs Cormorant Garamond with Manrope, a warm paper palette,
+forest-green panels, responsive editorial layouts, and reduced-motion support.
+The practice pairs intention with action and lets statements feel personal and
+believable. This structure is informed by:
 
 - Oettingen & Mayer, “The motivating function of thinking about the future:
   Expectations versus fantasies,” *Journal of Personality and Social
@@ -42,16 +43,13 @@ statements to feel personal and believable. This approach is informed by:
   Implementation Intentions on Goal Attainment,” *Frontiers in Psychology*
   (2021). [DOI: 10.3389/fpsyg.2021.565202](https://doi.org/10.3389/fpsyg.2021.565202)
 
-These sources inform the product's reflective structure. Wealth, health, and
-other outcomes also involve individual circumstances, support, and action.
+These sources inform the reflective design. Wealth, health, and other outcomes
+also involve individual circumstances, support, and action.
 
 ## Privacy
 
-Journey drafts, saved practices, and settings are stored in local storage in the
-current browser profile. This is local to the device and browser; anyone with
-access to that profile can view the entries. The app stores data locally in this
-browser profile. Use the export control to keep a backup and the clear-data
-control to remove entries from this browser.
+Completed practices and preferences are stored in local storage in the current
+browser profile. Anyone with access to that profile can view the entries.
 
 ## Run locally
 

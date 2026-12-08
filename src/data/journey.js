@@ -1,70 +1,27 @@
 export const intentions = [
-  { id: "money", label: "Money & abundance", note: "Welcome prosperity, meaningful work, and thoughtful choices." },
-  { id: "health", label: "Health & vitality", note: "Bring care, patience, and respect to your body." },
-  { id: "love", label: "Love & connection", note: "Make room for care, belonging, and openhearted relationships." },
-  { id: "purpose", label: "Purpose & meaningful work", note: "Meet meaningful opportunities with preparation and action." },
-  { id: "confidence", label: "Confidence & growth", note: "Build trust in yourself one step at a time." },
-  { id: "peace", label: "Peace & clarity", note: "Welcome calm, presence, and room to listen." },
+  { id: "money", label: "Abundance", detail: "Money, prosperity & generous possibility", symbol: "01" },
+  { id: "health", label: "Vitality", detail: "Health, care & a thriving body", symbol: "02" },
+  { id: "love", label: "Love", detail: "Connection, belonging & open-hearted love", symbol: "03" },
+  { id: "purpose", label: "Purpose", detail: "Meaningful work & inspired direction", symbol: "04" },
+  { id: "confidence", label: "Confidence", detail: "Growth, courage & self-trust", symbol: "05" },
+  { id: "peace", label: "Inner peace", detail: "Calm, clarity & gentle presence", symbol: "06" },
 ];
 
 export const soundscapes = [
-  { id: "resonance", label: "Soulful resonance", note: "Warm, gentle tones", icon: "◉" },
-  { id: "ocean", label: "Ocean", note: "Soft waves and shoreline air", icon: "≈" },
-  { id: "forest", label: "Jungle dawn", note: "Leafy ambience and birdlike calls", icon: "✳" },
+  { id: "resonance", label: "Soulful tones", detail: "Warm resonance", icon: "◌" },
+  { id: "ocean", label: "Ocean", detail: "Tidal hush", icon: "≈" },
+  { id: "forest", label: "Jungle dawn", detail: "Forest & birdsong", icon: "✳" },
 ];
 
 export const calmAffirmations = [
   "I welcome peace into this moment.",
   "My breath settles into an easy, gentle rhythm.",
-  "I feel grounded, present, and open to life.",
-  "Peace moves through my thoughts, my body, and my surroundings.",
 ];
 
 export const spiritualAffirmations = [
   "I am Paramshiva.",
   "I live as Paramshiva, manifesting health and wealth through this body.",
-  "I am grateful for the care and support present in my life today.",
 ];
-
-export const intentionAffirmations = {
-  money: [
-    "I am grateful and thankful to the universe that I am earning lakhs of rupees every month.",
-    "I welcome opportunities and meet them with clear action.",
-    "I welcome meaningful work and take practical steps toward it.",
-    "I meet opportunity with preparation, courage, and an open mind.",
-    "I am grateful for the progress I make, one honest step at a time.",
-  ],
-  health: [
-    "I care for my body with patience and respect.",
-    "I live as Paramshiva, manifesting health and wealth through this body.",
-    "I welcome support, rest, and care into my daily life.",
-    "I make steady choices that support the life I want.",
-  ],
-  love: [
-    "I am open to giving and receiving care.",
-    "I welcome honest, kind, and meaningful connection.",
-    "I bring warmth and presence to the relationships I value.",
-    "I am grateful for the care and support present in my life today.",
-  ],
-  purpose: [
-    "I welcome meaningful work and take practical steps toward it.",
-    "I meet opportunity with preparation, courage, and an open mind.",
-    "I can learn, adapt, and build confidence one step at a time.",
-    "I welcome opportunities and meet them with clear action.",
-  ],
-  confidence: [
-    "I can learn, adapt, and build confidence one step at a time.",
-    "I meet each opportunity with preparation, courage, and an open mind.",
-    "I make steady choices that support the life I want.",
-    "I am grateful for the progress I make, one honest step at a time.",
-  ],
-  peace: [
-    "I welcome peace into this moment.",
-    "My breath brings me gently into the present.",
-    "I am grounded in calm, clarity, and quiet strength.",
-    "I am grateful for the care and support present in my life today.",
-  ],
-};
 
 export const hoOponoponoPhrases = [
   "I'm sorry.",
@@ -73,11 +30,48 @@ export const hoOponoponoPhrases = [
   "I love you.",
 ];
 
-export const nextActions = {
-  money: "Choose one clear money step: review a number, send a follow-up, or name a fair price.",
-  health: "Choose one caring step for your body: make an appointment, take a gentle walk, hydrate, or rest.",
-  love: "Choose one act of connection: send a thoughtful message, listen closely, or express appreciation.",
-  purpose: "Choose one visible step toward meaningful work: prepare, draft, reach out, or apply.",
-  confidence: "Spend ten focused minutes practicing one skill or starting one meaningful task.",
-  peace: "Choose one gentle step: take a quiet walk, make room for a pause, or simplify one task.",
+export const journeyContent = {
+  money: {
+    affirmation: "I am thankful to the universe and God that I am earning lakhs of rupees every month.",
+    visualization: "I see my monthly income arriving with ease. I see the numbers in my account, the work I value reaching people, and money creating comfort, choice, and generosity in my life. I feel thankful, secure, and ready to welcome more.",
+    feeling: "I feel abundant, steady, and open to receiving.",
+    gratitude: "I am grateful to the universe and God for the abundance in my life and for the prosperity I am welcoming now.",
+    alignedAction: "I welcome opportunities and meet them with clear action. Today, I give one meaningful opportunity my attention.",
+  },
+  health: {
+    affirmation: "I live as Paramshiva, manifesting health and wealth through this body.",
+    visualization: "I see myself moving through my day with vitality and care. I feel the strength in my body, the ease in my breath, and the warmth of the support around me. I welcome each nourishing choice as part of my wellbeing.",
+    feeling: "I feel present, cared for, and full of vitality.",
+    gratitude: "I am thankful to the universe and God for this body, for every breath, and for the care that supports my wellbeing.",
+    alignedAction: "I care for my body with patience and respect. Today, I choose one nourishing act of care.",
+    careNote: "For personal health decisions, a qualified care professional can offer support shaped for you.",
+  },
+  love: {
+    affirmation: "I am open to giving and receiving deep, joyful love.",
+    visualization: "I see myself sharing an easy, honest moment with someone I love. I feel warmth in my chest, listen with care, and welcome the joy of being fully present together.",
+    feeling: "I feel warm, connected, and open-hearted.",
+    gratitude: "I am grateful to the universe and God for the love I give, the love I receive, and the connections growing in my life.",
+    alignedAction: "I bring warmth and presence to the relationships I value. Today, I offer someone a moment of genuine connection.",
+  },
+  purpose: {
+    affirmation: "I welcome meaningful work and meet each opportunity with clear action.",
+    visualization: "I see myself doing work that feels meaningful. My ideas take shape, my skills reach the people who value them, and each completed step brings a sense of purpose and momentum.",
+    feeling: "I feel inspired, capable, and in meaningful motion.",
+    gratitude: "I am thankful to the universe and God for my gifts, the work that inspires me, and the opportunities unfolding in my life.",
+    alignedAction: "I meet opportunity with preparation, courage, and an open mind. Today, I give one meaningful piece of work my energy.",
+  },
+  confidence: {
+    affirmation: "I can learn, adapt, and build confidence one step at a time.",
+    visualization: "I see myself meeting a new opportunity with a calm mind and an open heart. I speak with clarity, trust what I have practiced, and feel proud as I take the next step.",
+    feeling: "I feel courageous, grounded, and self-assured.",
+    gratitude: "I am grateful to the universe and God for my growth, my courage, and the confidence taking root within me.",
+    alignedAction: "I make steady choices that support the life I want. Today, I give ten focused minutes to one meaningful step.",
+  },
+  peace: {
+    affirmation: "I am grounded in calm, clarity, and quiet strength.",
+    visualization: "I see myself moving through a peaceful day with space to breathe. My attention rests on what matters, the world around me feels spacious, and I carry a quiet steadiness wherever I go.",
+    feeling: "I feel peaceful, present, and clear.",
+    gratitude: "I am thankful to the universe and God for the quiet moments, loving support, and peace present in my life.",
+    alignedAction: "I welcome calm, presence, and room to listen. Today, I give myself one peaceful moment without rushing.",
+  },
 };

@@ -1,141 +1,114 @@
-import { ArrowLeft, ArrowRight, Eye, Heart, Sparkles } from "lucide-react";
+import { ArrowRight, AudioLines, CircleDot, Heart, Moon, Sparkles } from "lucide-react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { PageHeading } from "../components/Layout.jsx";
 import { useAppData } from "../context/AppData.jsx";
-import { calmAffirmations, hoOponoponoPhrases, intentions, intentionAffirmations, spiritualAffirmations } from "../data/journey.js";
-
-const practiceSteps = [
-  { title: "Peace & presence", eyebrow: "01 · SETTLE INTO CALM", type: "affirmation", lines: calmAffirmations, intro: "Let the first words bring you gently into this moment." },
-  { title: "Divine identity", eyebrow: "02 · CONNECT WITH YOUR SPIRIT", type: "affirmation", lines: spiritualAffirmations, intro: "Welcome the spiritual words that carry meaning for you." },
-  { title: "Your chosen intention", eyebrow: "03 · SPEAK WHAT YOU’RE CALLING IN", type: "affirmation", intro: "Choose an affirmation that speaks to what matters to you." },
-  { title: "See it. Feel it.", eyebrow: "04 · VISUALIZE YOUR MOMENT", type: "visualization" },
-  { title: "Give thanks", eyebrow: "05 · WELCOME GRATITUDE", type: "gratitude" },
-  { title: "Four phrases of love", eyebrow: "06 · HOʻOPONOPONO REFLECTION", type: "forgiveness" },
-];
+import { useSoundscape } from "../context/Soundscape.jsx";
+import { calmAffirmations, journeyContent, intentions, spiritualAffirmations } from "../data/journey.js";
 
 export default function PracticePage() {
-  const { data, actions } = useAppData();
+  const { data } = useAppData();
+  const sound = useSoundscape();
   const navigate = useNavigate();
   const draft = data.activeJourney;
 
   if (!draft) return <Navigate to="/" replace />;
 
-  const step = practiceSteps[draft.step] ?? practiceSteps[0];
   const intention = intentions.find((item) => item.id === draft.intentionId) ?? intentions[0];
-  const lines = step.type === "affirmation"
-    ? step.lines ?? intentionAffirmations[draft.intentionId] ?? intentionAffirmations.peace
-    : [];
-  const chosenAffirmation = draft.affirmations?.[draft.step] ?? lines[0] ?? "";
-
-  function chooseAffirmation(text) {
-    if (!text) return;
-    actions.updateJourney({
-      affirmations: { ...draft.affirmations, [draft.step]: text },
-    });
-  }
-
-  function moveStep(direction) {
-    if (step.type === "affirmation" && !draft.affirmations?.[draft.step]) {
-      actions.updateJourney({ affirmations: { ...draft.affirmations, [draft.step]: lines[0] } });
-    }
-    const nextStep = draft.step + direction;
-    if (nextStep < 0) {
-      navigate("/");
-      return;
-    }
-    if (nextStep >= practiceSteps.length) {
-      navigate("/alignment");
-      return;
-    }
-    actions.updateJourney({ step: nextStep });
-  }
+  const content = journeyContent[intention.id] ?? journeyContent.peace;
+  const soundscape = sound.scene;
 
   return (
     <>
-      <header className="practice-page-heading">
-        <div className="eyebrow">YOUR THREE-PAGE JOURNEY · 02</div>
-        <h1>Affirm what matters.<br /><em>Feel it in your body.</em></h1>
-        <p>{intention.note} Move through each reflection at your own pace.</p>
-      </header>
+      <PageHeading
+        eyebrow={`YOUR PRACTICE · 02 / 03 · ${intention.label.toUpperCase()}`}
+        title={<>Words become<br /><em>your world.</em></>}
+        subtitle="Read each phrase slowly. See your life as you desire it. Let the feeling settle into your body."
+        action={<span className="heading-stamp"><Moon size={15} /> BREATHE · BELIEVE</span>}
+      />
 
-      <div className="practice-progress" aria-label={`Practice step ${draft.step + 1} of ${practiceSteps.length}`}>
-        {practiceSteps.map((item, index) => (
-          <button key={item.eyebrow} type="button" className={`practice-progress-step ${index === draft.step ? "active" : ""} ${index < draft.step ? "complete" : ""}`} onClick={() => actions.updateJourney({ step: index })} aria-current={index === draft.step ? "step" : undefined}>
-            <span>{String(index + 1).padStart(2, "0")}</span><span className="practice-progress-label">{item.title}</span>
-          </button>
-        ))}
-      </div>
-
-      <section className={`practice-stage stage-${step.type}`}>
-        <div className="practice-stage-top">
-          <div className="eyebrow">{step.eyebrow}</div>
-          <span className="stage-count">{String(draft.step + 1).padStart(2, "0")} <i>/ 06</i></span>
-        </div>
-        <h2>{step.title}</h2>
-        {step.intro && <p className="practice-stage-intro">{step.intro}</p>}
-
-        {step.type === "affirmation" && (
-          <div className="affirmation-choice-list">
-            {lines.map((line) => (
-              <button key={line} type="button" className={`affirmation-choice-line ${chosenAffirmation === line ? "selected" : ""}`} onClick={() => chooseAffirmation(line)} aria-pressed={chosenAffirmation === line}>
-                <Sparkles size={16} /><span>{line}</span><span className="affirmation-choice-mark">{chosenAffirmation === line ? "CHOSEN" : "CHOOSE"}</span>
-              </button>
-            ))}
-            <label className="field-label custom-affirmation">YOUR OWN WORDING
-              <textarea value={chosenAffirmation && !lines.includes(chosenAffirmation) ? chosenAffirmation : ""} onChange={(event) => chooseAffirmation(event.target.value)} placeholder="Write words that feel true in your own voice…" rows={2} maxLength={240} />
-            </label>
-          </div>
-        )}
-
-        {step.type === "visualization" && (
-          <div className="visualization-stage-content">
-            <div className="visualization-stage-art" role="img" aria-label="Warm light at a peaceful horizon">
-              <div className="stage-orbit orbit-large" /><div className="stage-orbit orbit-small" /><div className="stage-sun" />
-              <span className="stage-art-caption">BREATHE · SEE · FEEL</span>
-            </div>
-            <div className="visualization-prompts">
-              <p>Picture one meaningful moment connected to <strong>{intention.label.toLowerCase()}</strong>.</p>
-              <p>Welcome details: the light, the place, the people, and the rhythm of the scene.</p>
-              <p>Let ease, courage, warmth, or another quality find a place in your body.</p>
-              <label className="field-label">WHAT DO YOU SEE, HEAR, AND FEEL?
-                <textarea value={draft.visualization} onChange={(event) => actions.updateJourney({ visualization: event.target.value })} placeholder="Describe the moment as if you are there…" rows={3} maxLength={1000} />
-              </label>
-              <label className="field-label">THE FEELING OR FREQUENCY I’M CULTIVATING
-                <input value={draft.feltQuality} onChange={(event) => actions.updateJourney({ feltQuality: event.target.value })} placeholder="Ease, trust, courage, abundance, vitality…" maxLength={120} />
-              </label>
-              <p className="frequency-note"><Eye size={15} /> Let frequency describe the inner state you are practicing: a felt sense carried into the way you meet the world.</p>
-            </div>
-          </div>
-        )}
-
-        {step.type === "gratitude" && (
-          <div className="gratitude-stage-content">
-            <div className="gratitude-emblem"><Heart size={28} /></div>
-            <p className="gratitude-quote">“I am grateful for the care and support present in my life today.”</p>
-            <p className="gratitude-context">Offer thanks to the universe, your own practice, or the people and living world that support you. Gratitude honors what matters as you move toward what you welcome.</p>
-            <label className="field-label">WHAT ARE YOU THANKFUL FOR IN THIS MOMENT?
-              <textarea value={draft.gratitude} onChange={(event) => actions.updateJourney({ gratitude: event.target.value })} placeholder="Name something you appreciate and let the feeling settle…" rows={3} maxLength={1000} />
-            </label>
-          </div>
-        )}
-
-        {step.type === "forgiveness" && (
-          <div className="forgiveness-stage-content">
-            <p className="forgiveness-intro">A personal reflection with the four phrases you shared. Read them slowly, and let each phrase meet a person, a memory, or yourself with care.</p>
-            <div className="forgiveness-phrases">
-              {hoOponoponoPhrases.map((phrase, index) => <p key={phrase}><span>0{index + 1}</span>{phrase}</p>)}
-            </div>
-            <label className="field-label">WHAT WOULD YOU LIKE TO HOLD WITH KINDNESS?
-              <textarea value={draft.forgiveness} onChange={(event) => actions.updateJourney({ forgiveness: event.target.value })} placeholder="Write a name, a feeling, or a few words of care…" rows={2} maxLength={700} />
-            </label>
-            <p className="hooponopono-note">A personal reflection inspired by the four English phrases supplied for this practice.</p>
-          </div>
-        )}
+      <section className="practice-opening">
+        <div className="opening-label"><Heart size={15} /> BEGIN WITH THANKS</div>
+        <p>“{content.gratitude}”</p>
+        <span>Let gratitude be the first feeling you welcome.</span>
       </section>
 
-      <div className="practice-stage-actions">
-        <button type="button" className="button button-outline" onClick={() => moveStep(-1)}><ArrowLeft size={15} /> Previous reflection</button>
-        <button type="button" className="button button-dark" onClick={() => moveStep(1)}>{draft.step === practiceSteps.length - 1 ? "Choose an aligned action" : "Continue this practice"} <ArrowRight size={15} /></button>
+      <section className="ritual-section words-section" aria-labelledby="words-title">
+        <div className="ritual-index"><span>01</span><i /></div>
+        <div className="ritual-copy">
+          <div className="eyebrow">WORDS · SET YOUR INTENTION</div>
+          <h2 id="words-title">Speak the life<br />you welcome.</h2>
+          <p className="ritual-lede">Start with peace. Remember who you are. Then welcome what matters to you as if it is already unfolding.</p>
+          <div className="calm-lines">
+            {calmAffirmations.map((line) => <p key={line}><span>✳</span>{line}</p>)}
+          </div>
+          <div className="paramshiva-card">
+            <span className="eyebrow">YOUR DIVINE IDENTITY</span>
+            <p className="paramshiva-main">{spiritualAffirmations[0]}</p>
+            <p className="paramshiva-support">{spiritualAffirmations[1]}</p>
+          </div>
+          <div className="intention-mantra">
+            <span className="eyebrow">YOUR {intention.label.toUpperCase()} AFFIRMATION</span>
+            <p>“{content.affirmation}”</p>
+            <span className="mantra-caption"><Sparkles size={14} /> SPEAK IT · FEEL IT · RECEIVE IT</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="ritual-section visualization-section" aria-labelledby="visualization-title">
+        <div className="ritual-index"><span>02</span><i /></div>
+        <div className="ritual-copy">
+          <div className="eyebrow">THOUGHTS · SEE YOURSELF THERE</div>
+          <h2 id="visualization-title">See it in detail.<br /><em>Feel it now.</em></h2>
+          <p className="ritual-lede">Let the words become a living scene. Picture it in first person, as though this moment is happening now.</p>
+          <div className="visualization-card">
+            <div className="visualization-art" role="img" aria-label="Golden sun rising over layered green hills, representing a new beginning">
+              <div className="visual-sun" />
+              <div className="visual-hill hill-back" />
+              <div className="visual-hill hill-mid" />
+              <div className="visual-hill hill-front" />
+              <span className="visual-art-caption">SEE YOURSELF THERE</span>
+            </div>
+            <div className="visualization-script">
+              <span className="eyebrow">A MOMENT IN YOUR LIFE</span>
+              <p>“{content.visualization}”</p>
+              <div className="sense-tags"><span>SIGHT</span><span>SOUND</span><span>FEELING</span><span>GRATITUDE</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ritual-section energy-section" aria-labelledby="energy-title">
+        <div className="ritual-index"><span>03</span><i /></div>
+        <div className="ritual-copy">
+          <div className="eyebrow">ENERGY · FREQUENCY · VIBRATION</div>
+          <h2 id="energy-title">Feel the frequency<br />of your becoming.</h2>
+          <p className="ritual-lede">Let your chosen sound carry this feeling. Breathe into the state you are calling forward and let it move through you.</p>
+          <div className={`frequency-card frequency-${soundscape}`}>
+            <div className="frequency-visual" role="img" aria-label={`A soft animated sound wave for ${intention.label}`}>
+              <div className="frequency-rings"><i /><i /><i /><i /></div>
+              <div className="frequency-orb"><AudioLines size={31} strokeWidth={1.3} /></div>
+              <div className="frequency-wave" aria-hidden="true">{Array.from({ length: 25 }, (_, index) => <i key={index} />)}</div>
+            </div>
+            <div className="frequency-message">
+              <span className="eyebrow">YOUR INNER FREQUENCY</span>
+              <p>“{content.feeling}”</p>
+              <span className="frequency-description">Think of frequency as a feeling you carry into your day.</span>
+              <span className="frequency-sound"><CircleDot size={12} /> {soundscapesName(soundscape)} · A FEELING TO CARRY</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="practice-finish">
+        <span><Heart size={15} /> Carry this feeling forward.</span>
+        <button className="button button-dark" type="button" onClick={() => navigate("/alignment")}>
+          Continue to gratitude <ArrowRight size={16} />
+        </button>
       </div>
     </>
   );
+}
+
+function soundscapesName(id) {
+  return { resonance: "SOULFUL TONES", ocean: "OCEAN", forest: "JUNGLE DAWN" }[id] ?? "SOULFUL TONES";
 }

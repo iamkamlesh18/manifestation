@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
-import { Headphones, HeartHandshake, Sparkles } from "lucide-react";
+import { Eye, Headphones, Sparkles } from "lucide-react";
 import { Footer, Header, NoticeBanner } from "./components/Layout.jsx";
 import { AppDataProvider } from "./context/AppData.jsx";
 import { SoundscapeProvider } from "./context/Soundscape.jsx";
@@ -10,9 +10,9 @@ const PracticePage = lazy(() => import("./pages/PracticePage.jsx"));
 const AlignmentPage = lazy(() => import("./pages/AlignmentPage.jsx"));
 
 const journeySteps = [
-  { to: "/", label: "01 · SOUND", icon: Headphones, end: true },
-  { to: "/practice", label: "02 · AFFIRM", icon: Sparkles },
-  { to: "/alignment", label: "03 · ALIGN", icon: HeartHandshake },
+  { to: "/", label: "01 · ARRIVE", icon: Headphones, end: true },
+  { to: "/practice", label: "02 · BECOME", icon: Eye },
+  { to: "/alignment", label: "03 · ALIGN", icon: Sparkles },
 ];
 
 function JourneyLayout() {
@@ -26,7 +26,7 @@ function JourneyLayout() {
     <div className="app-shell journey-app">
       <Header />
       <main className="journey-main">
-        <nav className="journey-nav" aria-label="Your three-step journey">
+        <nav className="journey-nav" aria-label="Your guided practice">
           {journeySteps.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={({ isActive }) => `journey-nav-step ${isActive ? "active" : ""}`}>
               <Icon size={15} /><span>{label}</span>

@@ -76,10 +76,10 @@ export function AppDataProvider({ children }) {
         ? { ...current, activeJourney: { ...current.activeJourney, ...updates } }
         : current);
     },
-    finishJourney() {
+    finishJourney(practice = {}) {
       setData((current) => {
         if (!current.activeJourney) return current;
-        const draft = current.activeJourney;
+        const draft = { ...current.activeJourney, ...practice };
         const intentionId = draft.intentionId;
         return {
           ...current,
