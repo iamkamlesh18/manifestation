@@ -36,7 +36,7 @@ export default function LibraryPage() {
 
   return (
     <>
-      <PageHeading eyebrow="AFFIRMATION LIBRARY" title={<>Find words that<br /><em>feel possible.</em></>} subtitle="Try on a thought. Keep what fits, edit what doesn’t, and skip anything that feels like too much." action={<span className="heading-stamp"><Sparkles size={16} /> NO PROMISES, JUST PRACTICE</span>} />
+      <PageHeading eyebrow="AFFIRMATION LIBRARY" title={<>Find words that<br /><em>feel possible.</em></>} subtitle="Try on a thought. Keep what fits, edit it in your own voice, and choose a stretch that feels right for today." action={<span className="heading-stamp"><Sparkles size={16} /> GROUNDED & OPEN</span>} />
       <section className="library-controls" aria-label="Filter affirmations">
         <label className="field-label">THEME<select value={themeFilter} onChange={(event) => setThemeFilter(event.target.value)}><option value="all">All themes</option>{themes.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>
         <label className="field-label">STRETCH LEVEL<select value={levelFilter} onChange={(event) => setLevelFilter(event.target.value)}><option value="all">All levels</option>{levels.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label>

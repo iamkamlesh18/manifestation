@@ -36,6 +36,8 @@ function EvidenceEntry({ session, goal, updateSession }) {
       {session.mood && <span className="evidence-mood">OPTIONAL CHECK-IN · {session.mood}</span>}
       <blockquote>{session.affirmation}</blockquote>
       {session.prompt && <p className="evidence-question">{session.prompt}</p>}
+      {(session.visualization || session.feltQuality || session.visualizationGuided) && <div className="evidence-reflection"><span>VISUALIZATION {session.visualizationGuided ? "· GUIDED" : ""}</span>{session.visualization && <p>{session.visualization}</p>}{session.feltQuality && <p>Felt quality: {session.feltQuality}</p>}</div>}
+      {session.gratitude && <div className="evidence-reflection"><span>GRATITUDE</span><p>{session.gratitude}</p></div>}
       {session.reflection && <div className="evidence-reflection"><span>YOUR REFLECTION</span><p>{session.reflection}</p></div>}
       {session.evidencePrompt && <div className="evidence-suggestion"><span>YOU MIGHT NOTICE</span><p>{session.evidencePrompt}</p></div>}
       {session.selectedAction ? (

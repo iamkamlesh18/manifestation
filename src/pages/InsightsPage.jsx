@@ -42,6 +42,8 @@ export default function InsightsPage() {
         <>
           <section className="metrics-grid insight-metrics">
             <InsightMetric label="Reflections saved" value={data.sessions.length} />
+            <InsightMetric label="Visualizations saved" value={data.sessions.filter((session) => session.visualization || session.feltQuality).length} />
+            <InsightMetric label="Gratitude notes" value={data.sessions.filter((session) => session.gratitude).length} />
             <InsightMetric label="Actions marked tried" value={`${completed} / ${attempts}`} />
             <InsightMetric label="Optional mood check-ins" value={moodCount} />
           </section>

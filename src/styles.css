@@ -366,9 +366,38 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .affirmation-editor { min-height: 83px; margin-top: 13px; color: var(--green-dark) !important; background: #fff !important; border-color: #e5eadf !important; font: 500 20px/1.4 var(--heading) !important; letter-spacing: -.5px !important; }
 .affirmation-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: #909a92; font-size: 10px; }
 .affirmation-meta a { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-weight: 600; white-space: nowrap; }
+.intention-flow { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin: 18px 0 2px; padding: 11px 12px; color: #78867d; background: #edf2e8; border: 1px solid #e3eadd; font: 600 8px var(--heading); letter-spacing: .55px; }
+.intention-flow > span { white-space: nowrap; }
+.intention-flow > i { color: #9bab87; font: normal 11px var(--heading); }
+.intention-flow .flow-active { color: var(--green); }
 .reflection-field { margin-top: 19px; }
 .prompt-text { color: var(--ink); font: 500 14px/1.5 "DM Sans", sans-serif; letter-spacing: 0; }
 .reflection-field textarea { font-weight: 400; }
+.reflection-input, .gratitude-input { width: 100%; margin-top: 13px; padding: 11px 12px; color: var(--ink); background: #fff; border: 1px solid #e1e7df; border-radius: 2px; font: 400 13px/1.5 "DM Sans", sans-serif; resize: vertical; }
+.reflection-input:focus, .gratitude-input:focus { border-color: #93aa82; box-shadow: 0 0 0 3px rgb(29 98 79 / 8%); outline: none; }
+.visualization-step { display: grid; grid-template-columns: minmax(160px, .75fr) minmax(0, 1.25fr); gap: 17px; margin-top: 18px; padding: 14px; background: #f7f8f4; border: 1px solid #e9ede6; }
+.visualization-art { position: relative; min-height: 100%; min-height: 270px; display: grid; place-items: center; overflow: hidden; background: #eaf0e6; }
+.visualization-halo { position: absolute; width: 190px; height: 190px; border: 1px solid #d5dfcc; border-radius: 50%; }
+.halo-outer { width: 250px; height: 250px; border-color: #dce5d5; }
+.halo-inner { width: 145px; height: 145px; border-color: #cbd9bd; box-shadow: 0 0 0 13px rgb(255 255 255 / 16%), 0 0 0 27px rgb(255 255 255 / 12%); }
+.visualization-sun { position: relative; width: 77px; height: 77px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 44px rgb(217 238 121 / 38%); }
+.visualization-sun::after { position: absolute; top: -6px; left: 28px; width: 70px; height: 80px; content: ""; border-radius: 50%; background: #eaf0e6; }
+.visualization-star { position: absolute; color: var(--green); }
+.visual-star-a { top: 24%; left: 21%; }
+.visual-star-b { top: 32%; right: 18%; color: var(--coral); }
+.visualization-art-caption { position: absolute; bottom: 13px; color: #78897a; font: 600 7px var(--heading); letter-spacing: .9px; }
+.visualization-content { min-width: 0; }
+.visualization-content .field-label { margin-top: 13px; }
+.guided-visualization { margin: 15px 0 5px 28px; padding: 12px; background: #fff; border-left: 2px solid #c5d98b; }
+.guided-step-count { color: var(--green); font: 600 9px var(--heading); letter-spacing: .8px; }
+.guided-step-count span { color: #9aa49c; }
+.guided-visualization > p { min-height: 38px; margin: 7px 0 4px; color: #4e6256; font: 500 13px/1.55 var(--heading); }
+.guided-visualization .text-button { font-size: 10px; }
+.visualization-note { display: flex; align-items: flex-start; gap: 6px; margin: 11px 0 0; color: #7d897f; font-size: 9px; line-height: 1.55; }
+.visualization-note svg { flex: none; margin-top: 1px; color: var(--green); }
+.gratitude-step { background: #f2f4e9; border-color: #e7ead9; }
+.gratitude-intro { margin: 11px 0 0 28px; color: #75816f; font-size: 11px; line-height: 1.6; }
+.gratitude-input { background: rgb(255 255 255 / 83%); }
 .action-step > textarea { margin-top: 12px; }
 .action-toggle { display: inline-flex; align-items: center; gap: 7px; margin: 12px 0 0 28px; color: #52635a; font-size: 11px; cursor: pointer; }
 .action-toggle input, .settings-toggle-row input { accent-color: var(--green); }
@@ -474,7 +503,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .reframe-card { margin-top: 17px; padding: 15px; background: #edf2e8; border-left: 2px solid #a7bd6b; }
 .reframe-card p { margin: 8px 0 5px; color: var(--green-dark); font: 500 16px/1.5 var(--heading); }
 .reframe-card > span { color: #7c897f; font-size: 10px; }
-.insight-metrics { margin-top: 25px; }
+.insight-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 25px; }
 .insight-metric { min-height: 110px; }
 .insight-metric .metric-value { margin-top: 9px; }
 .insight-chart { margin-top: 16px; padding: 21px; }
@@ -516,6 +545,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .session-aside { grid-template-columns: 1fr 1fr; }
   .session-aside .privacy-card { grid-column: 1 / -1; }
   .library-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .insight-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ritual-page-grid { grid-template-columns: 1fr; }
   .ritual-page-grid .ritual-card { min-height: auto; }
   .ritual-page-grid .ritual-card p { min-height: auto; }
@@ -540,6 +570,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
   .library-controls .field-label { grid-column: span 1; }
   .hidden-toggle { grid-column: 1 / -1; justify-self: start; }
   .library-grid { grid-template-columns: 1fr; }
+  .insight-metrics { grid-template-columns: 1fr; }
+  .visualization-step { grid-template-columns: 1fr; gap: 12px; padding: 11px; }
+  .visualization-art { min-height: 165px; }
+  .visualization-halo { width: 130px; height: 130px; }
+  .halo-outer { width: 205px; height: 205px; }
+  .halo-inner { width: 100px; height: 100px; }
+  .visualization-sun { width: 59px; height: 59px; }
+  .visualization-sun::after { left: 22px; width: 55px; height: 62px; }
+  .visualization-content .step-heading { gap: 9px; }
+  .guided-visualization { margin-left: 0; }
+  .gratitude-intro { margin-left: 0; }
   .affirmation-card { min-height: 165px; }
   .evidence-entry { padding: 14px; }
   .evidence-entry-head { align-items: flex-start; flex-direction: column; gap: 4px; }

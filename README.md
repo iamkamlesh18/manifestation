@@ -1,8 +1,9 @@
 # Manifest
 
 A calm, responsive reflection and action app built with React, Vite, and Recharts.
-Each short session connects a goal, a believable affirmation, an optional next step,
-and a note about what the user noticed or learned.
+Each short session can connect a goal, affirmative wording, focused thought,
+visualization, gratitude, an optional next step, and a note about what the user
+noticed or learned.
 
 ## Privacy and product behavior
 
