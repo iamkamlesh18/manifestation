@@ -1,47 +1,46 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { Footer, Header, NoticeBanner, Sidebar } from "./components/Layout.jsx";
+import { lazy, Suspense, useEffect } from "react";
+import { Navigate, NavLink, Route, Routes, useLocation } from "react-router-dom";
+import { Headphones, HeartHandshake, Sparkles } from "lucide-react";
+import { Footer, Header, NoticeBanner } from "./components/Layout.jsx";
 import { AppDataProvider } from "./context/AppData.jsx";
+import { SoundscapeProvider } from "./context/Soundscape.jsx";
 
-const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
-const GoalsPage = lazy(() => import("./pages/GoalsPage.jsx"));
-const LibraryPage = lazy(() => import("./pages/LibraryPage.jsx"));
-const EvidencePage = lazy(() => import("./pages/EvidencePage.jsx"));
-const RitualsPage = lazy(() => import("./pages/RitualsPage.jsx"));
-const BlockHelperPage = lazy(() => import("./pages/BlockHelperPage.jsx"));
-const InsightsPage = lazy(() => import("./pages/InsightsPage.jsx"));
-const SettingsPage = lazy(() => import("./pages/SettingsPage.jsx"));
-const NotFound = lazy(() => import("./pages/NotFound.jsx"));
+const SoundPage = lazy(() => import("./pages/SoundPage.jsx"));
+const PracticePage = lazy(() => import("./pages/PracticePage.jsx"));
+const AlignmentPage = lazy(() => import("./pages/AlignmentPage.jsx"));
 
-function AppLayout() {
-  const [menuOpen, setMenuOpen] = useState(false);
+const journeySteps = [
+  { to: "/", label: "01 · SOUND", icon: Headphones, end: true },
+  { to: "/practice", label: "02 · AFFIRM", icon: Sparkles },
+  { to: "/alignment", label: "03 · ALIGN", icon: HeartHandshake },
+];
+
+function JourneyLayout() {
   const location = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setMenuOpen(false);
   }, [location.pathname]);
 
   return (
-    <div className="app-shell">
-      <Header onMenu={() => setMenuOpen(true)} />
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <main className="main-content">
-        <div className="content-inner">
-          <Suspense fallback={<div className="route-loading" role="status">Making a little space…</div>}>
-            <NoticeBanner />
+    <div className="app-shell journey-app">
+      <Header />
+      <main className="journey-main">
+        <nav className="journey-nav" aria-label="Your three-step journey">
+          {journeySteps.map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end} className={({ isActive }) => `journey-nav-step ${isActive ? "active" : ""}`}>
+              <Icon size={15} /><span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="journey-content">
+          <NoticeBanner />
+          <Suspense fallback={<div className="route-loading" role="status">Your quiet space is opening…</div>}>
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/goals" element={<GoalsPage />} />
-              <Route path="/library" element={<LibraryPage />} />
-              <Route path="/evidence" element={<EvidencePage />} />
-              <Route path="/rituals" element={<RitualsPage />} />
-              <Route path="/block-helper" element={<BlockHelperPage />} />
-              <Route path="/insights" element={<InsightsPage />} />
-              <Route path="/settings" element={<SettingsPage />} />
-              <Route path="/intentions" element={<Navigate to="/goals" replace />} />
-              <Route path="/practice" element={<Navigate to="/rituals" replace />} />
-              <Route path="*" element={<NotFound />} />
+              <Route path="/" element={<SoundPage />} />
+              <Route path="/practice" element={<PracticePage />} />
+              <Route path="/alignment" element={<AlignmentPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
           <Footer />
@@ -52,5 +51,11 @@ function AppLayout() {
 }
 
 export default function App() {
-  return <AppDataProvider><AppLayout /></AppDataProvider>;
+  return (
+    <AppDataProvider>
+      <SoundscapeProvider>
+        <JourneyLayout />
+      </SoundscapeProvider>
+    </AppDataProvider>
+  );
 }

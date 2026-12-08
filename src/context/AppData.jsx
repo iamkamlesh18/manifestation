@@ -1,30 +1,34 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { emptyAppData } from "../data/content.js";
+import { intentions } from "../data/journey.js";
 
-const STORAGE_KEY = "manifest-grounded-data-v1";
+const STORAGE_KEY = "manifest-journey-data-v2";
 const AppDataContext = createContext(null);
 
 function readSavedData() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem("manifest-grounded-data-v1");
     if (!saved) return { data: emptyAppData, error: "" };
     const parsed = JSON.parse(saved);
+    if (!localStorage.getItem(STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        ...emptyAppData,
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+      }));
+    }
     return {
       data: {
         ...emptyAppData,
         ...parsed,
         settings: { ...emptyAppData.settings, ...parsed.settings },
-        goals: Array.isArray(parsed.goals) ? parsed.goals : [],
         sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-        favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
-        hiddenAffirmations: Array.isArray(parsed.hiddenAffirmations) ? parsed.hiddenAffirmations : [],
-        customAffirmations: parsed.customAffirmations && typeof parsed.customAffirmations === "object" ? parsed.customAffirmations : {},
+        activeJourney: parsed.activeJourney && typeof parsed.activeJourney === "object" ? parsed.activeJourney : null,
       },
       error: "",
     };
   } catch (error) {
     console.error("Could not read locally saved Manifest data.", error);
-    return { data: emptyAppData, error: "Saved browser data needs attention. Manifest started with an empty space; review your browser storage before continuing." };
+    return { data: emptyAppData, error: "Saved browser data needs attention. Manifest opened a fresh space; review your browser storage before continuing." };
   }
 }
 
@@ -40,42 +44,70 @@ export function AppDataProvider({ children }) {
       setStorageError("");
     } catch (error) {
       console.error("Could not save Manifest data in this browser.", error);
-      setStorageError("Your browser storage needs attention before changes can be saved. Export a backup of anything you want to keep.");
+      setStorageError("Your browser storage needs attention before changes can be saved. Export a backup of important entries.");
     }
   }, [data]);
 
   const actions = useMemo(() => ({
-    addGoal(goal) {
-      setData((current) => ({ ...current, goals: [{ ...goal, id: crypto.randomUUID(), createdAt: new Date().toISOString(), status: "active" }, ...current.goals] }));
+    beginJourney({ intentionId, soundscape }) {
+      setData((current) => ({
+        ...current,
+        settings: { ...current.settings, theme: intentionId, soundscape },
+        activeJourney: {
+          intentionId,
+          soundscape,
+          intentionStatement: "",
+          affirmations: {},
+          reflection: "",
+          visualization: "",
+          feltQuality: "",
+          gratitude: "",
+          forgiveness: "",
+          selectedAction: "",
+          mood: "",
+          evidence: "",
+          step: 0,
+          startedAt: new Date().toISOString(),
+        },
+      }));
     },
-    updateGoal(id, updates) {
-      setData((current) => ({ ...current, goals: current.goals.map((goal) => goal.id === id ? { ...goal, ...updates } : goal) }));
+    updateJourney(updates) {
+      setData((current) => current.activeJourney
+        ? { ...current, activeJourney: { ...current.activeJourney, ...updates } }
+        : current);
     },
-    removeGoal(id) {
-      setData((current) => ({ ...current, goals: current.goals.filter((goal) => goal.id !== id) }));
-    },
-    addSession(session) {
-      setData((current) => ({ ...current, sessions: [{ ...session, id: crypto.randomUUID(), createdAt: new Date().toISOString(), actionCompleted: false, evidence: "" }, ...current.sessions] }));
+    finishJourney() {
+      setData((current) => {
+        if (!current.activeJourney) return current;
+        const draft = current.activeJourney;
+        const intentionId = draft.intentionId;
+        return {
+          ...current,
+          sessions: [{
+            id: crypto.randomUUID(),
+            createdAt: new Date().toISOString(),
+            theme: intentionId,
+            themeLabel: intentions.find((item) => item.id === intentionId)?.label ?? intentionId,
+            affirmation: Object.values(draft.affirmations ?? {}).join("\n"),
+            affirmations: draft.affirmations ?? {},
+            intentionStatement: draft.intentionStatement,
+            reflection: draft.reflection,
+            visualization: draft.visualization,
+            feltQuality: draft.feltQuality,
+            gratitude: draft.gratitude,
+            forgiveness: draft.forgiveness,
+            selectedAction: draft.selectedAction || null,
+            mood: draft.mood || null,
+            evidence: draft.evidence || "",
+            duration: current.settings.duration,
+            actionCompleted: Boolean(draft.actionCompleted),
+          }, ...current.sessions],
+          activeJourney: null,
+        };
+      });
     },
     updateSession(id, updates) {
       setData((current) => ({ ...current, sessions: current.sessions.map((session) => session.id === id ? { ...session, ...updates } : session) }));
-    },
-    toggleFavorite(id) {
-      setData((current) => ({
-        ...current,
-        favorites: current.favorites.includes(id) ? current.favorites.filter((favorite) => favorite !== id) : [...current.favorites, id],
-      }));
-    },
-    toggleHidden(id) {
-      setData((current) => ({
-        ...current,
-        hiddenAffirmations: current.hiddenAffirmations.includes(id)
-          ? current.hiddenAffirmations.filter((item) => item !== id)
-          : [...current.hiddenAffirmations, id],
-      }));
-    },
-    updateAffirmation(id, text) {
-      setData((current) => ({ ...current, customAffirmations: { ...current.customAffirmations, [id]: text } }));
     },
     updateSettings(updates) {
       setData((current) => ({ ...current, settings: { ...current.settings, ...updates } }));
